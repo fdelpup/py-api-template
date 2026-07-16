@@ -18,8 +18,9 @@ uv sync
 uv run pre-commit install --install-hooks
 ```
 
-The second command installs a `commit-msg` hook that rejects commit messages
-which do not follow [Conventional Commits](https://www.conventionalcommits.org/):
+The second command installs two Git hooks: `pre-commit` runs every test under
+`tests/`, while `commit-msg` rejects messages which do not follow
+[Conventional Commits](https://www.conventionalcommits.org/):
 
 ```text
 type(optional-scope): description

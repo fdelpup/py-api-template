@@ -1,6 +1,15 @@
-default_install_hook_types: [commit-msg]
+default_install_hook_types: [pre-commit, commit-msg]
 
 repos:
+  - repo: local
+    hooks:
+      - id: tests
+        name: Tests
+        entry: uv run pytest tests
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.4.0
     hooks:
