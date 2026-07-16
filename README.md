@@ -29,8 +29,10 @@ For example: `feat: add users endpoint`.
 ## Run
 
 ```bash
-uv run uvicorn app.main:app --reload
+./start-api
 ```
+
+The command synchronizes dependencies and starts Uvicorn with automatic reload.
 
 The API is available at `http://127.0.0.1:8000`. Interactive documentation is
 available at `/docs` and `/redoc`.
