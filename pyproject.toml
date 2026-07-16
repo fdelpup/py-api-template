@@ -3,7 +3,10 @@ name = "py-api-template"
 version = "0.1.0"
 description = "Minimal reusable FastAPI template"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi>=0.139.2",
+    "uvicorn>=0.51.0",
+]
 
 [dependency-groups]
 dev = ["pre-commit>=4.6.0"]
