@@ -6,6 +6,7 @@ Minimal reusable REST API template built with FastAPI. It provides a single
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [Docker](https://docs.docker.com/get-docker/) for container mode
 
 Python 3.14 and the project dependencies are managed by uv. Exact dependency
 versions are recorded in `uv.lock`.
@@ -28,11 +29,18 @@ For example: `feat: add users endpoint`.
 
 ## Run
 
+Locally, with dependency synchronization and automatic reload:
+
 ```bash
-./start-api
+./start-api local
 ```
 
-The command synchronizes dependencies and starts Uvicorn with automatic reload.
+`./start-api` defaults to local mode. To build and run the API in a disposable
+Docker container:
+
+```bash
+./start-api docker
+```
 
 The API is available at `http://127.0.0.1:8000`. Interactive documentation is
 available at `/docs` and `/redoc`.
@@ -66,7 +74,10 @@ app/
 └── routes/
     └── ping.py
 tests/
-└── test_ping.py
+├── test_ping.py
+└── test_start_api.py
+Dockerfile
+start-api
 ```
 
 `main.py` creates the application and registers routers. Endpoint definitions
@@ -75,6 +86,5 @@ point.
 
 ## Future additions
 
-Docker, database integration, and an application configuration layer are
-intentionally omitted. Add them when a project has concrete requirements for
-them.
+Database integration and an application configuration layer are intentionally
+omitted. Add them when a project has concrete requirements for them.
